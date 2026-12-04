@@ -4,6 +4,30 @@
 
 ---
 
+#### Retrofit of Vale's 13.8 kV Substations with New Medium-Voltage Switchgear
+
+* Description
+  * Retrofit of 13.8 kV substations at Vale's port (SE 2100, SE 2700, SE 2120 and SE 0280), replacing the existing medium-voltage switchgear with new panels.
+  * Supervision of installation, follow-up of testing and support to commissioning and energisation within electrical shutdown windows.
+
+* Client: **Vale (through PROGEN)**
+
+* Main Activities
+  * Review and approval of technical documentation (drawings, single-line diagrams, bills of materials)
+  * Contractor supervision: safety, quality and schedule
+  * Testing, commissioning and energisation of the MV switchgear
+  * Shutdown planning and safe de-energisation (six steps)
+
+* Innovation (Kaizen)
+  * MV switchgear commissioning and training lab: about **4 fewer days** in the electrical shutdown window and **24 fewer working hours** of crew exposure to partially energised equipment
+  * Hands-on MV switchgear training with WEG technical support
+
+* Voltage: **13.8 kV**
+
+* Status: **In progress**
+
+---
+
 #### Home Assistant Addon and PCBA for Home Automation
 
 * Description

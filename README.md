@@ -6,6 +6,30 @@
 
 ---
 
+#### Retrofit das Subestações de 13,8 kV da Vale com Painéis de Média Tensão
+
+* Descrição
+  * Retrofit das subestações de 13,8 kV do porto da Vale (SE 2100, SE 2700, SE 2120 e SE 0280), com a substituição dos painéis de média tensão existentes por painéis novos.
+  * Fiscalização da montagem, acompanhamento dos testes e apoio ao comissionamento e energização, dentro das janelas de parada elétrica.
+
+* Cliente  **Vale (via PROGEN)**
+
+* Principais Atividades
+  * Análise e aprovação da documentação técnica (projetos, diagramas unifilares e listas de materiais)
+  * Fiscalização das contratadas: segurança, qualidade e cronograma
+  * Testes, comissionamento e energização dos painéis de média tensão
+  * Planejamento das paradas elétricas e desenergização segura (seis passos)
+
+* Inovação (Kaizen)
+  * Laboratório para comissionamento e treinamento em painéis de média tensão: cerca de **4 dias a menos** na janela de parada elétrica e **24 horas úteis a menos** de exposição da equipe ao ambiente parcialmente energizado
+  * Treinamento prático em painéis de média tensão com apoio técnico da WEG
+
+* Tensão: **13,8 kV**
+
+* Status: **Em andamento**
+
+---
+
 #### Addon para Home Assistant e PCBA para Automação Residencial.
 
 * Descrição
