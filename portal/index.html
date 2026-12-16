@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Autodomo</title>
+<meta name="claude:search" content="Portal de apresentação da Autodomo, com uma página inicial que resume e dá acesso a seis frentes: plataforma IoT, projetos de engenharia com IA, topografia e correção RTK, casa inteligente, tours 360° e engenharia de comissionamento. Cada frente tem vídeos, links, planos e números de economia com as ressalvas. Visual em azul com fotos das telas dos produtos, galeria de vídeos e apresentação em slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08131f);--ink:light-dark(#0c1b2a,#e8eef5);--mut:light-dark(#4a5b6e,#9fb0c3);
+--blue:#01599a;--deep:light-dark(#01599a,#0a3a66);--pale:light-dark(#eaf3fb,#0f2236);--line:light-dark(#d5e2ee,#1f3550);
+--acc:#f26b1d;--card:light-dark(#ffffff,#0d1d2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+
+/* topo */
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;text-decoration:none;flex:none}
+.brand img{width:32px;height:32px;border-radius:8px;background:#fff;padding:3px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;color:#d8e8f6}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+nav a[aria-current]{background:#fff;color:#01599a}
+
+/* capa */
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#d8e8f6}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mosaic a{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 18px 40px rgba(0,0,0,.35);text-decoration:none}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mosaic a:hover img{transform:scale(1.04)}
+.mosaic span{position:absolute;left:10px;bottom:10px;background:rgba(0,20,40,.82);color:#fff;font:600 14px Inter,sans-serif;padding:5px 10px;border-radius:8px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:1px solid rgba(255,255,255,.25)}
+.figs div{padding:16px 16px 0 0}
+.figs b{display:block;font:800 clamp(26px,3vw,38px) Manrope,sans-serif;color:#fff}
+.figs small{color:#bcd3e8;font-size:14px}
+
+/* cartões das frentes */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(1,89,154,.15)}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+.card div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card p{color:var(--mut);margin:0;font-size:15px}
+.card em{font-style:normal;color:var(--blue);font-weight:600;margin-top:auto;padding-top:8px}
+:root[data-theme=dark] .card em{color:#7fb8ec}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--pale);color:var(--blue);width:max-content}
+.tag.dev{background:#fde8dc;color:#a13f06}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#9ccbf2}:root:not([data-theme=light]) .tag.dev{background:#3a2112;color:#ffb98c}}
+:root[data-theme=dark] .tag{color:#9ccbf2}:root[data-theme=dark] .tag.dev{background:#3a2112;color:#ffb98c}
+
+/* páginas de produto */
+.pg{display:none}.pg.on{display:block}
+.phero{background:var(--deep);color:#fff}
+.phero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.phero p{color:#d8e8f6;font-size:17px}
+.phero img,.phero video{border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:100%;background:#000}
+.back{display:inline-block;margin-bottom:14px;color:#bcd3e8;text-decoration:none;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.links a:hover{background:rgba(255,255,255,.22)}
+.pale{background:var(--pale)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.feat div{border-top:3px solid var(--blue);padding-top:12px}
+.feat p{color:var(--mut);font-size:15px;margin:0}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+
+/* tabela de planos */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td b{font-family:Manrope,sans-serif;font-size:18px}
+
+/* vídeos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.vid{text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.vid .th{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0a2033}
+.vid .th img{width:100%;height:100%;object-fit:cover}
+.vid .th::after{content:"";position:absolute;inset:auto auto 10px 10px;width:42px;height:30px;border-radius:8px;background:#e1251b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat}
+.vid b{font-weight:600;font-size:15px;line-height:1.35}
+.vid small{color:var(--mut);font-size:14px;line-height:1.4}
+.vid:hover b{color:var(--blue)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* economia */
+.eco{display:grid;gap:22px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.case h3{margin-bottom:4px}
+.big{display:flex;flex-wrap:wrap;gap:clamp(16px,4vw,48px);margin:14px 0}
+.big div b{display:block;font:800 clamp(30px,4vw,46px) Manrope,sans-serif;line-height:1.05}
+.big div small{color:var(--mut);font-size:14px}
+.big .hi b{color:var(--acc)}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar i{display:block;height:22px;border-radius:6px;background:var(--line);min-width:6px}
+.bar i.a{background:var(--acc)}
+.bar i span{display:block;height:100%;border-radius:6px}
+.src{font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin-top:12px}
+
+/* slides */
+.deck{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:thin;padding-bottom:8px}
+.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.track img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.deckbar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.deckbar button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.deckbar output{color:var(--mut);font-size:15px}
+
+footer{background:#06182a;color:#c9d8e6;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+footer b{color:#fff}
+footer p{margin:0 0 .5em}
+
+@media(max-width:900px){.hero .wrap,.phero .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:6.5em minmax(0,1fr)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/logo.png" alt="">Autodomo</a>
+  <nav id="nav" aria-label="Seções">
+    <a href="#inicio">Início</a><a href="#iot">IoT</a><a href="#projetos">Projetos com IA</a><a href="#rtk">Topografia e RTK</a><a href="#casa">Casa inteligente</a><a href="#tours360">AutoDomo 360°</a><a href="#engenharia">Engenharia</a><a href="#economia">Economia</a><a href="#videos">Vídeos</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- INÍCIO -->
+<section class="pg" id="pg-inicio">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <h1>Engenharia, software e IoT que economizam tempo de campo e de escritório</h1>
+      <p>A Autodomo junta, numa só equipe, engenharia elétrica e desenvolvimento de software. Seis frentes: monitoramento IoT, projetos de engenharia com IA, topografia e correção RTK, casa inteligente, tours 360° de instalações e comissionamento de subestações.</p>
+      <div class="cta"><a class="btn" href="#economia">Ver números de economia</a><a class="btn ghost" href="#videos">Assistir aos vídeos</a></div>
+    </div>
+    <div class="mosaic">
+      <a href="#iot"><img src="img/iot.jpg" alt="Painel da AutoDomo IoT com gráficos de sensores"><span>AutoDomo IoT</span></a>
+      <a href="#projetos"><img src="img/projetos.jpg" alt="Projeto elétrico sendo feito pela IA Laís no navegador"><span>Projetos com IA</span></a>
+      <a href="#rtk"><img src="img/rede.jpg" alt="Rede de distribuição lançada sobre imagem de satélite"><span>Topografia e RTK</span></a>
+      <a href="#casa"><img src="img/casa.jpg" alt="App AutoDomo com os cômodos da casa"><span>Casa inteligente</span></a>
+    </div>
+  </div>
+  <div class="wrap figs">
+    <div><b>6 min</b><small>projeto elétrico de uma casa de 166 m² feito pela IA, contra cerca de 21 h no índice de planejamento</small></div>
+    <div><b>55</b><small>vídeos públicos de demonstração e tutoriais</small></div>
+    <div><b>R$ 0</b><small>para começar: IoT com até 3 dispositivos grátis e testes grátis nos outros produtos</small></div>
+    <div><b>2.000+ km</b><small>de rede de média tensão na experiência de campo do sócio Elton Silva</small></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Escolha uma frente</h2>
+    <p>Cada página tem um resumo, os vídeos, os links para testar, os planos e o que dá para economizar.</p>
+    <div class="grid" id="cards"></div>
+  </div></div>
+</section>
+
+<!-- IOT -->
+<section class="pg" id="pg-iot">
+  <div class="band phero"><div class="wrap">
+    <div>
+      <a class="back" href="#inicio">← Início</a>
+      <span class="tag">Em operação</span>
+      <h1>AutoDomo IoT</h1>
+      <p>Plataforma IoT brasileira: sensores e equipamentos ligados por MQTT, HTTP, LoRaWAN, Modbus e outros protocolos, em painéis montados por você, com alertas por e-mail, Telegram e WhatsApp, histórico, exportação para Excel e Power BI. A Laís, inteligência artificial da plataforma, analisa a operação e aponta o que está saindo do normal.</p>
+      <div class="links">
+        <a href="https://iot.autodomo.com.br">Abrir a plataforma ↗</a>
+        <a href="https://iot.autodomo.com.br/p/demonstracao">Demonstração ao vivo ↗</a>
+        <a href="https://iot.autodomo.com.br/luz/iluminacao-demo">Iluminação pública (demo) ↗</a>
+      </div>
+    </div>
+    <video controls preload="none" poster="v/iot.jpg" src="v/iot.mp4" aria-label="Vídeo: AutoDomo IoT com IA"></video>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Um segmento, uma dor, um vídeo</h2>
+    <p>Os vídeos por setor usam dados simulados para mostrar o problema e como a plataforma avisa antes do prejuízo.</p>
+    <div class="vids" id="v-iot-seg"></div>
+  </div></div>
+  <div class="band pale"><div class="wrap two">
+    <div>
+      <h2>Painéis prontos para ver agora</h2>
+      <p>Demonstrações abertas, sem cadastro:</p>
+      <div class="filters" id="demos"></div>
+      <h3>Na nuvem ou no servidor da empresa</h3>
+      <p>A mesma plataforma roda na nuvem AutoDomo ou instalada no servidor do cliente (edição local), com os dados dentro da empresa. Valores da edição local sob consulta.</p>
+    </div>
+    <div>
+      <h2>Planos na nuvem</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Plano</th><th>Por mês</th><th>Dispositivos</th><th>Histórico</th></tr></thead>
+        <tbody>
+          <tr><td>Grátis</td><td><b>R$ 0</b></td><td>3</td><td>6 meses</td></tr>
+          <tr><td>Básico</td><td><b>R$ 29,90</b></td><td>10</td><td>2 anos</td></tr>
+          <tr><td>Profissional</td><td><b>R$ 99,90</b></td><td>30</td><td>5 anos</td></tr>
+          <tr><td>Empresa</td><td><b>R$ 299,90</b></td><td>100</td><td>10 anos</td></tr>
+        </tbody></table></div>
+      <p class="note">Plano anual pelo preço de 10 meses. Acima de 100 dispositivos, plano sob medida. Iluminação pública: pacotes a partir de 500 pontos por R$ 990 por mês. Pagamento por Pix, boleto ou cartão.</p>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Como funciona e como conectar</h2>
+    <div class="vids" id="v-iot-geral"></div>
+  </div></div>
+</section>
+
+<!-- PROJETOS -->
+<section class="pg" id="pg-projetos">
+  <div class="band phero"><div class="wrap">
+    <div>
+      <a class="back" href="#inicio">← Início</a>
+      <span class="tag">Em operação</span>
+      <h1>Autodomo Projetos</h1>
+      <p>CAD e projetos de engenharia no navegador: elétrica predial (NBR 5410), SPDA (NBR 5419:2026), cabeamento estruturado, hidrossanitário, BIM/IFC e redes de distribuição com as normas da concessionária. A Laís faz o projeto a partir da planta e o engenheiro confere, ajusta e assina.</p>
+      <div class="links">
+        <a href="https://autodomoprojetos.com.br">Testar grátis por 14 dias ↗</a>
+      </div>
+    </div>
+    <video controls preload="none" poster="v/lais.jpg" src="v/lais.mp4" aria-label="Vídeo: a Laís faz o projeto elétrico completo de uma casa"></video>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>A IA faz o trabalho repetitivo; a decisão continua com o engenheiro</h2>
+    <div class="feat">
+      <div><h3>Casa de 166 m²</h3><p>Projeto elétrico completo em 6 minutos, 89 ações no projeto, R$ 6,75 de IA.</p></div>
+      <div><h3>Prédio de 9 andares</h3><p>Elétrica em 8 min 20 s (R$ 6,70), água em 1 min 20 s (R$ 1,85), água e esgoto em 2 min 29 s (R$ 2,44).</p></div>
+      <div><h3>2 km de rede rural 13,8 kV</h3><p>44 postes lançados em 1 min 18 s, com cerca de R$ 1,40 de IA, e os pontos enviados ao app de campo.</p></div>
+    </div>
+    <p class="note">Projeto gerado com IA precisa ser conferido, ajustado e assinado por engenheiro habilitado (ART). Tempos e custos medidos nos vídeos de demonstração.</p>
+  </div></div>
+  <div class="band pale"><div class="wrap two">
+    <div>
+      <h2>Para concessionárias de energia</h2>
+      <p>A rede oficial num acervo vivo, com as normas técnicas da concessionária carregadas no sistema. O projetista envia o projeto pelo portal, a análise tem apoio da IA na conferência com o padrão da concessionária e o acervo acompanha cada obra, da liberação de área ao as-built.</p>
+      <p class="note">A IA não aprova nada: a decisão continua com o analista. Liberação de área e aprovação dentro do sistema estão em implantação.</p>
+      <img src="img/topog_conc.jpg" alt="Tela do fluxo de aprovação de projetos da concessionária" style="border-radius:12px;border:1px solid var(--line)">
+    </div>
+    <div>
+      <h2>Planos modulares</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Módulo</th><th>Individual por mês</th></tr></thead>
+        <tbody>
+          <tr><td>Base (CAD e projetos)</td><td><b>R$ 69</b></td></tr>
+          <tr><td>Redes de distribuição</td><td><b>R$ 99</b></td></tr>
+          <tr><td>Elétrica predial</td><td><b>R$ 79</b></td></tr>
+          <tr><td>SPDA</td><td><b>R$ 59</b></td></tr>
+          <tr><td>Topografia</td><td><b>R$ 49</b></td></tr>
+          <tr><td>Cabeamento estruturado</td><td><b>R$ 49</b></td></tr>
+        </tbody></table></div>
+      <p class="note">Também há planos para times de 5 e de 10 pessoas. Anual com 2 meses grátis. Teste grátis de 14 dias, sem cartão, com elétrica predial e SPDA completos. O módulo hidrossanitário ainda não está no teste grátis.</p>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Vídeos</h2>
+    <div class="vids" id="v-proj"></div>
+  </div></div>
+</section>
+
+<!-- RTK -->
+<section class="pg" id="pg-rtk">
+  <div class="band phero"><div class="wrap">
+    <div>
+      <a class="back" href="#inicio">← Início</a>
+      <span class="tag">TopografiaApp e Topog RTK em operação</span> <span class="tag dev">Receptor RTK em desenvolvimento</span>
+      <h1>Topografia e correção RTK</h1>
+      <p>O TopografiaApp faz o levantamento de campo pelo celular, com o GPS do aparelho ou com um receptor GNSS RTK: pontos, cadastro de rede elétrica, locação, COGO e superfície com curvas de nível, corte e aterro. O Topog RTK é a rede própria de correções NTRIP, que também repassa estações RBMC-IP do IBGE, na mesma conta do app.</p>
+      <div class="links">
+        <a href="https://play.google.com/store/apps/details?id=aguiar.com.br.point_gps">TopografiaApp no Google Play ↗</a>
+        <a href="https://apps.apple.com/app/id1507554852">TopografiaApp na App Store ↗</a>
+        <a href="https://topog-rtk.web.app">Portal Topog RTK ↗</a>
+      </div>
+    </div>
+    <img src="img/rede.jpg" alt="Postes de uma rede lançados sobre a imagem de satélite e enviados ao app de campo">
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div>
+      <h2>Topog RTK: pague só pelo que usar</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Acesso</th><th>Preço</th></tr></thead>
+        <tbody>
+          <tr><td>Diária (24 horas)</td><td><b>R$ 19</b></td></tr>
+          <tr><td>Semanal (7 dias)</td><td><b>R$ 49</b></td></tr>
+          <tr><td>Mensal</td><td><b>R$ 99</b></td></tr>
+          <tr><td>Anual (2 meses grátis)</td><td><b>R$ 990</b></td></tr>
+          <tr><td>Base privada</td><td><b>R$ 39</b> por base, por mês</td></tr>
+          <tr><td>Base parceira</td><td><b>Grátis</b> e usa a rede toda</td></tr>
+        </tbody></table></div>
+      <p class="note">Teste grátis de 14 dias. Quem cadastra uma base parceira pode receber 20% do que os assinantes pagam ao usar essa base, via Pix.</p>
+    </div>
+    <div>
+      <h2>Receptor RTK Autodomo</h2>
+      <p>Receptor próprio com ESP32 e u-blox ZED-F9P, que funciona como rover ou base, com NTRIP, Bluetooth e LoRa. Placas e gabinete já projetados; a precisão só será declarada depois dos ensaios de campo.</p>
+      <video controls preload="none" poster="v/rtk.jpg" src="v/rtk.mp4" aria-label="Animação de montagem do receptor RTK" style="border-radius:12px;width:100%"></video>
+    </div>
+  </div></div>
+  <div class="band pale"><div class="wrap">
+    <h2>Primeiros passos e tutoriais</h2>
+    <div class="vids" id="v-rtk"></div>
+  </div></div>
+</section>
+
+<!-- CASA -->
+<section class="pg" id="pg-casa">
+  <div class="band phero"><div class="wrap">
+    <div>
+      <a class="back" href="#inicio">← Início</a>
+      <span class="tag">Em operação</span>
+      <h1>AutoDomo: a casa no celular</h1>
+      <p>App para o Home Assistant da casa: luzes, persianas, ar-condicionado, cenas, câmeras ao vivo e sensores, com widget, Alexa, assistente com IA, agendamentos, “ao sair e ao chegar”, aviso com foto da câmera e botão de pânico. Em pousadas, hotéis e Airbnb, o hóspede controla o quarto pelo celular sem baixar app.</p>
+      <div class="links">
+        <a href="https://painel.autodomo.com.br">Site e painel ↗</a>
+        <a href="https://play.google.com/store/apps/details?id=br.com.aguiareng.autodomo">Google Play ↗</a>
+        <a href="https://apps.apple.com/br/app/id1502832906">App Store ↗</a>
+      </div>
+    </div>
+    <video controls preload="none" poster="v/casa.jpg" src="v/casa.mp4" aria-label="Vídeo de apresentação do app AutoDomo"></video>
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div>
+      <h2>Planos</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Plano</th><th>Por mês</th><th>Por ano</th></tr></thead>
+        <tbody>
+          <tr><td>Essencial</td><td><b>R$ 19,90</b></td><td>R$ 199</td></tr>
+          <tr><td>Família</td><td><b>R$ 29,90</b></td><td>R$ 299</td></tr>
+          <tr><td>Anfitrião</td><td><b>R$ 39,90</b></td><td>R$ 399</td></tr>
+          <tr><td>Residência+</td><td><b>R$ 49,90</b></td><td>R$ 499</td></tr>
+        </tbody></table></div>
+      <p class="note">Teste grátis de 14 dias; para anfitriões, 7 dias com 1 hóspede. Plano empresarial por quarto: R$ 9,90 até 20 quartos, R$ 7,90 até 100 e R$ 5,90 acima, com mínimo de R$ 149 por mês. Precisa de um Home Assistant instalado no local.</p>
+    </div>
+    <div>
+      <h2>Hotéis, pousadas e Airbnb</h2>
+      <p>Painel web de check-in e check-out, QR code para o hóspede e API para o sistema do hotel. O quarto liga quando o hóspede chega e desliga quando ele sai.</p>
+      <p class="note">Referência de mercado, não medição da Autodomo: fornecedores do setor citam economia de 10% a 45% na energia com automação por ocupação, número sem medição independente.</p>
+    </div>
+  </div></div>
+  <div class="band pale"><div class="wrap">
+    <h2>Vídeos</h2>
+    <div class="vids" id="v-casa"></div>
+  </div></div>
+</section>
+
+<!-- 360 -->
+<section class="pg" id="pg-tours360">
+  <div class="band phero"><div class="wrap">
+    <div>
+      <a class="back" href="#inicio">← Início</a>
+      <span class="tag">Em operação</span>
+      <h1>AutoDomo 360°</h1>
+      <p>Tours virtuais 360° de subestações, plantas industriais e terminais, com fichas técnicas, avisos de segurança e defeitos no ponto exato, medições em tempo real do supervisório e dos sensores, vista aérea, modelo 3D e modo de realidade virtual. Menos viagens: a equipe conhece o local antes de ir a campo.</p>
+      <div class="links">
+        <a href="https://autodomo360.com.br">autodomo360.com.br ↗</a>
+        <a href="https://youtu.be/4dZz8gYVCGs">Vídeo de demonstração ↗</a>
+      </div>
+    </div>
+    <img src="slides/t360-03.jpg" alt="Slide: o local e os dados em um só lugar">
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Apresentação</h2>
+    <div class="deck">
+      <div class="track" id="track" tabindex="0" aria-label="Slides da apresentação AutoDomo 360°"></div>
+      <div class="deckbar"><button id="prev" aria-label="Slide anterior">‹</button><button id="next" aria-label="Próximo slide">›</button><output id="count">1 / 13</output></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ENGENHARIA -->
+<section class="pg" id="pg-engenharia">
+  <div class="band phero"><div class="wrap">
+    <div>
+      <a class="back" href="#inicio">← Início</a>
+      <span class="tag">Serviços</span>
+      <h1>Engenharia elétrica e comissionamento</h1>
+      <p>Comissionamento e retrofit de subestações de média tensão, projetos de rede de distribuição e hardware próprio: placas ESP32 de entradas e saídas, gateway Modbus e firmware para levar os equipamentos de campo à plataforma IoT.</p>
+      <div class="links"><a href="#economia">Resultados de campo →</a></div>
+    </div>
+    <img src="img/placa_master.jpg" alt="Placa eletrônica Autodomo com ESP32">
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Experiência de campo</h2>
+    <div class="feat">
+      <div><h3>≈ 4 dias</h3><p>a menos na janela de parada elétrica no retrofit de subestações de 13,8 kV.</p></div>
+      <div><h3>24 h úteis</h3><p>a menos de exposição das equipes ao risco durante o retrofit.</p></div>
+      <div><h3>500+ profissionais</h3><p>treinados para operar as subestações novas.</p></div>
+    </div>
+    <p class="note">Resultados da experiência individual de Elton Silva, sócio da Autodomo, e não da empresa como contratada. A mesma experiência individual soma mais de 2.000 km de rede de média tensão em campo.</p>
+  </div></div>
+</section>
+
+<!-- ECONOMIA -->
+<section class="pg" id="pg-economia">
+  <div class="band phero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div>
+      <a class="back" href="#inicio">← Início</a>
+      <h1>Onde está a economia</h1>
+      <p>Os números abaixo vêm dos vídeos de demonstração e da experiência de campo. Cada um traz a sua origem; nenhum é promessa de resultado para um caso específico.</p>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap eco">
+    <div class="case">
+      <span class="tag">Projetos com IA</span>
+      <h3>Projeto elétrico de uma casa de 166 m²</h3>
+      <div class="big"><div><b>≈ 21 h</b><small>projetista, nas mesmas etapas (≈ 4 dias de 6 h)</small></div><div class="hi"><b>6 min</b><small>Laís, com R$ 6,75 de IA</small></div></div>
+      <div class="bar"><span>Projetista</span><i style="width:100%"></i></div>
+      <div class="bar"><span>Laís</span><i class="a" style="width:.5%"></i></div>
+      <p class="src">Índice inicial de planejamento de 0,15 HH/m² (hipótese, não normativo). A compatibilização, a revisão e a ART continuam com o engenheiro.</p>
+    </div>
+    <div class="case">
+      <span class="tag">Redes de distribuição</span>
+      <h3>2 km de rede rural de 13,8 kV, 44 postes</h3>
+      <div class="big"><div><b>40 a 80 h</b><small>projetista, na referência de 20 a 40 h por km</small></div><div class="hi"><b>1 min 18 s</b><small>Laís, com US$ 0,25 de IA (≈ R$ 1,40)</small></div></div>
+      <div class="bar"><span>Projetista</span><i style="width:100%"></i></div>
+      <div class="bar"><span>Laís</span><i class="a" style="width:.3%"></i></div>
+      <p class="src">Referência para terreno plano. O projeto gerado precisa ser conferido, ajustado e assinado por engenheiro habilitado.</p>
+    </div>
+    <div class="case">
+      <span class="tag">IoT · Iluminação pública</span>
+      <h3>Fatura por estimativa contra energia medida</h3>
+      <div class="big"><div><b>10.513 kWh</b><small>cobrados por estimativa</small></div><div><b>8.651 kWh</b><small>medidos pela telegestão</small></div><div class="hi"><b>17,7%</b><small>a mais na estimativa: mais de R$ 1.000 por mês só na amostra</small></div></div>
+      <div class="bar"><span>Estimativa</span><i style="width:100%"></i></div>
+      <div class="bar"><span>Medido</span><i class="a" style="width:82.3%"></i></div>
+      <p class="src">Cidade de demonstração com dados simulados, 262 postes com telegestão. O sistema também mostra a energia gasta com lâmpadas acesas de dia e quanto a troca por LED economizaria.</p>
+    </div>
+    <div class="case">
+      <span class="tag">Comissionamento</span>
+      <h3>Retrofit de subestações de 13,8 kV</h3>
+      <div class="big"><div class="hi"><b>≈ 4 dias</b><small>a menos de parada elétrica</small></div><div><b>24 h úteis</b><small>a menos de exposição ao risco</small></div><div><b>500+</b><small>profissionais treinados</small></div></div>
+      <p class="src">Experiência individual de Elton Silva, sócio da Autodomo.</p>
+    </div>
+    <div class="case">
+      <span class="tag">Custo de entrada</span>
+      <h3>Começar custa pouco ou nada</h3>
+      <div class="big"><div><b>R$ 0</b><small>IoT com até 3 dispositivos, sem cartão</small></div><div><b>14 dias</b><small>grátis no Autodomo Projetos, no Topog RTK e no app da casa</small></div><div><b>R$ 19</b><small>um dia de correção RTK, sem assinatura</small></div></div>
+      <p class="src">Valores das páginas de planos de cada produto. Tabelas completas nas páginas de cada frente.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- VÍDEOS -->
+<section class="pg" id="pg-videos">
+  <div class="band"><div class="wrap">
+    <a class="back" href="#inicio" style="color:var(--mut)">← Início</a>
+    <h1>Todos os vídeos</h1>
+    <p>Demonstrações, vídeos por segmento e tutoriais. Os vídeos abrem no YouTube.</p>
+    <div class="filters" id="vf"></div>
+    <div class="vids" id="v-all"></div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div>
+    <p><b>AUTODOMUM Soluções em Automação Ltda</b> · marca Autodomo</p>
+    <p>CNPJ 33.564.768/0001-47 · São Luís, MA</p>
+    <p>Telefone (98) 3227-0217</p>
+  </div>
+  <div>
+    <p><b>Fale com a gente</b></p>
+    <p>Comercial: elton.silva@autodomo.com.br</p>
+    <p>Planos empresariais: igor.aguiar@autodomo.com.br</p>
+  </div>
+</div></footer>
+
+<script>
+{
+const F=[
+ {id:'iot',t:'AutoDomo IoT',img:'img/iot.jpg',tag:'Em operação',d:'Sensores e equipamentos em painéis na nuvem ou no servidor da empresa, com alertas e a IA Laís. Saneamento, frio, indústria, energia, frota e iluminação pública.'},
+ {id:'projetos',t:'Projetos com IA',img:'img/projetos.jpg',tag:'Em operação',d:'CAD e projetos elétricos, SPDA, hidrossanitário, BIM e redes no navegador. A IA projeta, o engenheiro confere e assina.'},
+ {id:'rtk',t:'Topografia e RTK',img:'img/rede.jpg',tag:'Receptor em desenvolvimento',dev:1,d:'TopografiaApp para levantamento pelo celular, rede de correções Topog RTK e receptor RTK próprio em desenvolvimento.'},
+ {id:'casa',t:'Casa inteligente',img:'img/casa.jpg',tag:'Em operação',d:'App AutoDomo para o Home Assistant: a casa no celular, com Alexa e IA. Versão para hotéis, pousadas e Airbnb.'},
+ {id:'tours360',t:'AutoDomo 360°',img:'slides/t360-03.jpg',tag:'Em operação',d:'Tours virtuais de subestações e plantas, com fichas técnicas e medições em tempo real no ponto exato.'},
+ {id:'engenharia',t:'Engenharia e comissionamento',img:'img/placa_master.jpg',tag:'Serviços',d:'Comissionamento e retrofit de subestações, projetos de rede e hardware próprio para campo.'}
+];
+document.getElementById('cards').innerHTML=F.map(f=>`<a class="card" href="#${f.id}"><img src="${f.img}" alt="" loading="lazy"><div><span class="tag${f.dev?' dev':''}">${f.tag}</span><h3>${f.t}</h3><p>${f.d}</p><em>Ver apresentação →</em></div></a>`).join('');
+
+const V=[
+ // IoT por segmento
+ ['iot-seg','JJEFsD6N2i0','Água e esgoto da cidade','A bomba do poço para, o reservatório esvazia, e quem avisa é o morador sem água.'],
+ ['iot-seg','cx15djbft-8','Água e esgoto: bomba sobrecarregada e vazamento','A ficha técnica e a IA mostram o que nenhum alarme mostra.'],
+ ['iot-seg','U1Z65CkEExE','Saneamento: supervisório de tratamento de água','Sinótico, comandos das bombas e alarmes por prioridade.'],
+ ['iot-seg','M55AhhqNmVE','Iluminação pública para prefeituras','Energia medida poste a poste e conferência da fatura.'],
+ ['iot-seg','MigFKk55Qnw','Câmara fria de restaurante, açougue e mercado','Uma câmara fria que falha de madrugada vira prejuízo de manhã.'],
+ ['iot-seg','dhA2T5_PGn0','Geladeira de vacinas e farmácia','Fora da faixa de 2 a 8 °C por algumas horas, o estoque pode ser perdido.'],
+ ['iot-seg','u2mqMZ9mFI8','Cervejaria artesanal','Um tanque fora da temperatura por uma noite pode custar um lote inteiro.'],
+ ['iot-seg','bz8Ag20loLw','Vinícola','Fermentação quente e cave seca cobram o preço meses depois, na garrafa.'],
+ ['iot-seg','kZbi8HDnZys','Laticínio e queijaria','Leite que demora a gelar perde qualidade; queijo em ar seco racha e perde peso.'],
+ ['iot-seg','cs6QVORp6j8','Torrefação de café','Curva de torra, armazém e energia, lote a lote.'],
+ ['iot-seg','AAWpOGavPFs','Energia e utilidades industriais','Consumo em reais, projeção da conta e fator de potência antes de virar multa.'],
+ ['iot-seg','gFwRnMjUV5I','Controle de frota e telemetria','Diesel de hoje contra o de ontem, para achar desperdício.'],
+ // IoT geral
+ ['iot-geral','Net_Uxl4glI','Plataforma IoT brasileira','Dashboards, alertas e relatórios para seus sensores.'],
+ ['iot-geral','Py-l-YOBc_I','Demonstração completa','Mapa por satélite, alertas e Power BI.'],
+ ['iot-geral','MD2CWet4iYU','AutoDomo IoT com IA','Sensores, dashboards, alertas e a Laís analisando a operação.'],
+ ['iot-geral','p-4m6AXL99E','Laís analisa a sua operação','Inteligência artificial que lê os dados e aponta o que fazer.'],
+ ['iot-geral','ZaJjV7hluzk','A Laís monta a sua tela','Dashboard IoT montado pela inteligência artificial.'],
+ ['iot-geral','RBhzDqjTTV0','Criar conta e escolher o plano','Do Grátis ao Enterprise.'],
+ ['iot-geral','2_sUUos9p4Q','No servidor da sua empresa','Dados em casa, vigia e backup na nuvem.'],
+ ['iot-geral','_G0si_IUmGs','Instalar o servidor local','Um comando, do zero.'],
+ ['iot-geral','lYIJG3j6JTo','Conectar por MQTT','Com e sem IA.'],
+ ['iot-geral','NYDv1_X2bek','Conectar por LoRaWAN','Com e sem IA.'],
+ // Projetos
+ ['proj','HRZHuKA3QbQ','Projeto elétrico completo de uma casa em 6 minutos','R$ 6,75 de IA, 89 ações no projeto.'],
+ ['proj','zfuChLswcCg','Elétrica de um prédio de 9 andares em 8 minutos','R$ 6,70 de IA.'],
+ ['proj','P-uhEesw3GQ','Hidráulico de um prédio de 9 andares em 80 segundos','R$ 1,85 de IA.'],
+ ['proj','gtv_mtSwnMY','Água e esgoto de um prédio em 2 minutos','R$ 2,44 de IA.'],
+ ['proj','xSR-RHBX6yo','2 km de rede elétrica até a subestação em 1 minuto','E os postes enviados para o RTK.'],
+ ['proj','CmmsvIggRDM','Rede de distribuição com IA: análise, aprovação e obra','O fluxo da concessionária.'],
+ ['proj','3Lw-ytZDY8c','O prédio precisa de para-raios?','A análise de risco pela NBR 5419.'],
+ ['proj','dlbJwOWpMyw','SPDA de um prédio com esfera rolante','Mastro na torre e lista de material.'],
+ ['proj','09ljn5-YX1Y','SPDA de edifício comercial','Risco, esfera rolante em 3D e memorial.'],
+ ['proj','-8igxTfYh58','Coordenação BIM de um prédio','Interferências, BCF, cronograma 4D e IFC.'],
+ ['proj','mT9_OgnWIZU','Projeto elétrico com IA, 3D, solar e SPDA','O sistema inteiro em poucos minutos.'],
+ ['proj','wkacyZH0fvo','Passeio 3D realista','Eletrodutos em raio-X e a casa à noite.'],
+ ['proj','5b7jABZHw70','3D realista das instalações','Acabamentos, luzes, fios, quadro aberto e tubos.'],
+ ['proj','9tKZllwGOdc','Água fria e quente no navegador','Da planta à pressão em cada ponto (NBR 5626).'],
+ ['proj','C42vI6LA5ks','Hidrossanitário no mesmo modelo BIM','Água, esgoto e águas pluviais.'],
+ ['proj','gtHXAO-fdD8','Novidades do BIM','Um modelo IFC por disciplina e interferências.'],
+ ['proj','tkahQn8N_zY','Energia solar: dimensionamento','Módulos no telhado e retorno do investimento.'],
+ // RTK e topografia
+ ['rtk','nWtecN0vqb4','Conheça o TopografiaApp','Levantamento de campo pelo celular.'],
+ ['rtk','TxegIr9wO-8','Coletar pontos com o GPS do celular','Tutorial 2.'],
+ ['rtk','2sWiigem7Zg','Superfície do terreno','Curvas de nível, corte e aterro.'],
+ ['rtk','oNikioFWrdw','Criar a conta no Topog RTK','Primeiros passos 1.'],
+ ['rtk','1Ofkk7SkCY4','Usuário e senha NTRIP','Primeiros passos 2.'],
+ ['rtk','UkTdCeh6JvE','Teste grátis, assinatura e passe avulso','Primeiros passos 3.'],
+ ['rtk','szJ7PWJqEWo','Cadastrar a sua base GNSS','Primeiros passos 4.'],
+ ['rtk','Zllt_6SxS-M','Programa de parceiros','Ganhe com a sua base.'],
+ // Casa
+ ['casa','oDzyQHZHcXQ','Sua casa inteligente no celular','App para Home Assistant.'],
+ ['casa','l3EyG7FH5jU','Home Assistant no celular em 3 passos','Integração AutoDomo.'],
+ ['casa','GmJlmrimgHk','Hotel, pousada e Airbnb','O hóspede controla o quarto pelo celular.'],
+ ['casa','okQidO7UNks','Pousada, hotel e Airbnb: para o anfitrião','Check-in, check-out e QR code.'],
+ ['casa','ieY-o03CrE8','Assistente AutoDomo','Converse com a sua casa.'],
+ ['casa','oRI5j59ORyU','Alexa no AutoDomo','Controle a casa por voz.'],
+ ['casa','IVqkwYf_zto','Câmeras ao vivo no app','Direto do Home Assistant.'],
+ ['t360','4dZz8gYVCGs','AutoDomo 360°','Tours virtuais com monitoramento em tempo real.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=v=>`<a class="vid" href="https://youtu.be/${esc(v[1])}"><span class="th"><img src="thumbs/${esc(v[1])}.jpg" alt="" loading="lazy"></span><b>${esc(v[2])}</b><small>${esc(v[3])}</small></a>`;
+const put=(el,g)=>{document.getElementById(el).innerHTML=V.filter(v=>v[0]===g).map(card).join('')};
+put('v-iot-seg','iot-seg');put('v-iot-geral','iot-geral');put('v-proj','proj');put('v-rtk','rtk');put('v-casa','casa');
+
+const G=[['todos','Todos'],['iot','IoT'],['proj','Projetos com IA'],['rtk','Topografia e RTK'],['casa','Casa inteligente'],['t360','AutoDomo 360°']];
+const vf=document.getElementById('vf'),all=document.getElementById('v-all');
+const showAll=g=>{all.innerHTML=V.filter(v=>g==='todos'||v[0]===g||(g==='iot'&&v[0].startsWith('iot'))).map(card).join('');for(const b of vf.children)b.setAttribute('aria-pressed',b.dataset.g===g)};
+vf.innerHTML=G.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="false">${g[1]}</button>`).join('');
+vf.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showAll(b.dataset.g)});
+showAll('todos');
+
+const D=[['Centro de controle','centro-de-controle'],['Câmara fria','camara-fria'],['Cervejaria','cervejaria'],['Energia','energia'],['Esgoto','esgoto'],['Estufa','estufa'],['Frota','frota'],['Meteorologia','meteorologia'],['Rastreamento','rastreamento'],['Tratamento químico','tratamento-quimico']];
+document.getElementById('demos').innerHTML=D.map(d=>`<a class="btn ghost" style="color:var(--blue);min-height:40px;padding:6px 14px;font-size:15px" href="https://iot.autodomo.com.br/p/${d[1]}">${d[0]} ↗</a>`).join('');
+
+const T=['O desafio de cuidar de ativos distantes','O local e os dados em um só lugar','Como funciona','Todos os seus ativos no mapa','Percorra toda a instalação','Informação no ponto exato','Medições em tempo real','Vista aérea da instalação','Central de alertas','No celular e em realidade virtual','Segurança e controle de acesso','Onde a AutoDomo 360° gera valor'];
+const track=document.getElementById('track'),count=document.getElementById('count');
+const N=13;
+track.innerHTML=Array.from({length:N},(_,i)=>{const n=String(i+1).padStart(2,'0');return `<figure><img src="slides/t360-${n}.jpg" alt="${i?esc(T[i-1]):'AutoDomo 360°: tours virtuais interativos com monitoramento em tempo real'}" loading="lazy"></figure>`}).join('');
+let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(N-1,i));track.scrollTo({left:track.children[cur].offsetLeft-track.offsetLeft,behavior:'smooth'});count.textContent=`${cur+1} / ${N}`};
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{cur=Math.round(track.scrollLeft/track.clientWidth);count.textContent=`${cur+1} / ${N}`},80)});
+
+const pages=['inicio','iot','projetos','rtk','casa','tours360','engenharia','economia','videos'];
+const route=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'inicio';
+ for(const s of document.querySelectorAll('.pg'))s.classList.toggle('on',s.id==='pg-'+p);
+ for(const a of document.querySelectorAll('#nav a')){if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ for(const v of document.querySelectorAll('video'))if(!v.closest('.on'))v.pause();
+ window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
