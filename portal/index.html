@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal Autodomo</title>
-<meta name="claude:search" content="Portal de apresentação da Autodomo, com uma página inicial que resume e dá acesso a seis frentes: plataforma IoT, projetos de engenharia com IA, topografia e correção RTK, casa inteligente, tours 360° e engenharia de comissionamento. Cada frente tem vídeos, links, planos e números de economia com as ressalvas. Visual em azul com fotos das telas dos produtos, galeria de vídeos e apresentação em slides.">
+<meta name="claude:search" content="Portal de apresentação da Autodomo, com uma página inicial que resume e dá acesso a sete frentes: plataforma IoT, projetos de engenharia, TopografiaApp, correção RTK, casa inteligente, tours 360° e engenharia de comissionamento. Cada frente tem vídeos, links, planos e números de economia com as ressalvas. Visual em azul com fotos das telas dos produtos, galeria de vídeos e apresentação em slides.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -33,7 +33,7 @@ header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)
 .brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;text-decoration:none;flex:none}
 .brand img{width:32px;height:32px;border-radius:8px;background:#fff;padding:3px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;color:#d8e8f6}
+nav a{flex:none;text-decoration:none;padding:10px 9px;border-radius:8px;font-size:15px;font-weight:500;color:#d8e8f6}
 nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
 nav a[aria-current]{background:#fff;color:#01599a}
 
@@ -86,6 +86,28 @@ nav a[aria-current]{background:#fff;color:#01599a}
 .feat p{color:var(--mut);font-size:15px;margin:0}
 .note{font-size:14px;color:var(--mut);margin-top:10px}
 
+/* páginas de venda */
+.hero .figs{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.band:not(.hero):not(.phero) .btn.ghost{color:light-dark(#01599a,#9ccbf2)}
+.big.quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.big.quatro div b{font-size:clamp(26px,2.8vw,36px)}
+.planos td:first-child{width:46%}
+.segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.segs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.segs h3,.rows h3{margin-bottom:6px}.segs h3{font-size:18px}
+.segs p{color:var(--mut);font-size:15px;margin:0}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin:18px 0 36px}
+.rows img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}
+.rows p{margin:0}
+.lista,.passos{margin:0;padding-inline-start:1.2em}.lista li,.passos li{margin-bottom:10px}
+.lista li::marker,.passos li::marker{color:var(--acc);font-weight:700}
+.fones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fones.dois{grid-template-columns:repeat(2,minmax(0,220px));justify-content:center}
+.phero .fones img,.fones img{width:100%;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.35);background:none}
+.meio{align-items:center}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0}
+.faq summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
 /* tabela de planos */
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -133,8 +155,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);ga
 footer b{color:#fff}
 footer p{margin:0 0 .5em}
 
-@media(max-width:900px){.hero .wrap,.phero .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:6.5em minmax(0,1fr)}
+@media(max-width:900px){.hero .wrap,.phero .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat,.rows{grid-template-columns:minmax(0,1fr)}.segs,.big.quatro,.hero .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.segs{grid-template-columns:minmax(0,1fr)}.planos th,.planos td{padding:10px 5px}.planos td b{font-size:15px;white-space:nowrap}.grid{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:6.5em minmax(0,1fr)}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -144,7 +166,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <header><div class="wrap">
   <a class="brand" href="#inicio"><img src="img/logo.png" alt="">Autodomo</a>
   <nav id="nav" aria-label="Seções">
-    <a href="#inicio">Início</a><a href="#iot">IoT</a><a href="#projetos">Projetos com IA</a><a href="#rtk">Topografia e RTK</a><a href="#casa">Casa inteligente</a><a href="#tours360">AutoDomo 360°</a><a href="#engenharia">Engenharia</a><a href="#economia">Economia</a><a href="#videos">Vídeos</a>
+    <a href="#inicio">Início</a><a href="#iot">IoT</a><a href="#projetos">Projetos</a><a href="#topografiaapp">TopografiaApp</a><a href="#rtk">Correção RTK</a><a href="#casa">Casa inteligente</a><a href="#tours360">AutoDomo 360°</a><a href="#engenharia">Engenharia</a><a href="#economia">Economia</a><a href="#videos">Vídeos</a>
   </nav>
 </div></header>
 
@@ -154,26 +176,26 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="band hero"><div class="wrap">
     <div>
       <h1>Engenharia, software e IoT que economizam tempo de campo e de escritório</h1>
-      <p>A Autodomo junta, numa só equipe, engenharia elétrica e desenvolvimento de software. Seis frentes: monitoramento IoT, projetos de engenharia com IA, topografia e correção RTK, casa inteligente, tours 360° de instalações e comissionamento de subestações.</p>
+      <p>A Autodomo junta, numa só equipe, engenharia elétrica e desenvolvimento de software. Sete frentes: monitoramento IoT, projetos de engenharia, topografia pelo celular, correção RTK, casa inteligente, tours 360° de instalações e comissionamento de subestações.</p>
       <div class="cta"><a class="btn" href="#economia">Ver números de economia</a><a class="btn ghost" href="#videos">Assistir aos vídeos</a></div>
     </div>
     <div class="mosaic">
       <a href="#iot"><img src="img/iot.jpg" alt="Painel da AutoDomo IoT com gráficos de sensores"><span>AutoDomo IoT</span></a>
-      <a href="#projetos"><img src="img/projetos.jpg" alt="Projeto elétrico sendo feito pela IA Laís no navegador"><span>Projetos com IA</span></a>
-      <a href="#rtk"><img src="img/rede.jpg" alt="Rede de distribuição lançada sobre imagem de satélite"><span>Topografia e RTK</span></a>
+      <a href="#projetos"><img src="img/proj-3d.jpg" alt="Prédio em 3D com as instalações de água e esgoto à mostra"><span>Projetos de engenharia</span></a>
+      <a href="#topografiaapp"><img src="img/app-mapa.jpg" style="object-position:50% 18%" alt="Medição de uma área no mapa do TopografiaApp"><span>TopografiaApp</span></a>
       <a href="#casa"><img src="img/casa.jpg" alt="App AutoDomo com os cômodos da casa"><span>Casa inteligente</span></a>
     </div>
   </div>
   <div class="wrap figs">
     <div><b>6 min</b><small>projeto elétrico de uma casa de 166 m² feito pela IA, contra cerca de 21 h no índice de planejamento</small></div>
-    <div><b>55</b><small>vídeos públicos de demonstração e tutoriais</small></div>
+    <div><b>12</b><small>tipos de levantamento de campo prontos no TopografiaApp, da topografia à fibra óptica</small></div>
     <div><b>R$ 0</b><small>para começar: IoT com até 3 dispositivos grátis e testes grátis nos outros produtos</small></div>
     <div><b>2.000+ km</b><small>de rede de média tensão na experiência de campo do sócio Elton Silva</small></div>
   </div></div>
 
   <div class="band"><div class="wrap">
     <h2>Escolha uma frente</h2>
-    <p>Cada página tem um resumo, os vídeos, os links para testar, os planos e o que dá para economizar.</p>
+    <p>Cada página mostra para quem serve, o que resolve, quanto custa e como testar.</p>
     <div class="grid" id="cards"></div>
   </div></div>
 </section>
@@ -232,48 +254,251 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div>
       <a class="back" href="#inicio">← Início</a>
       <span class="tag">Em operação</span>
-      <h1>Autodomo Projetos</h1>
-      <p>CAD e projetos de engenharia no navegador: elétrica predial (NBR 5410), SPDA (NBR 5419:2026), cabeamento estruturado, hidrossanitário, BIM/IFC e redes de distribuição com as normas da concessionária. A Laís faz o projeto a partir da planta e o engenheiro confere, ajusta e assina.</p>
-      <div class="links">
-        <a href="https://autodomoprojetos.com.br">Testar grátis por 14 dias ↗</a>
+      <h1>Da planta ao projeto pronto para entregar</h1>
+      <p>O Autodomo Projetos reúne elétrica, para-raios, cabeamento, água e esgoto e redes de distribuição num só programa, direto no navegador. Você desenha uma vez: o cálculo, as folhas, o memorial, a lista de material e o 3D saem do mesmo desenho.</p>
+      <div class="cta">
+        <a class="btn" href="https://autodomoprojetos.com.br">Testar grátis por 14 dias ↗</a>
+        <a class="btn ghost" href="mailto:elton.silva@autodomo.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Autodomo%20Projetos">Pedir uma demonstração</a>
       </div>
     </div>
-    <video controls preload="none" poster="v/lais.jpg" src="v/lais.mp4" aria-label="Vídeo: a Laís faz o projeto elétrico completo de uma casa"></video>
+    <img src="img/proj-3d.jpg" alt="Prédio em 3D com as paredes transparentes, mostrando a tubulação de água e esgoto de cada andar">
   </div></div>
+
   <div class="band"><div class="wrap">
-    <h2>A IA faz o trabalho repetitivo; a decisão continua com o engenheiro</h2>
+    <h2>O que muda no seu trabalho</h2>
     <div class="feat">
-      <div><h3>Casa de 166 m²</h3><p>Projeto elétrico completo em 6 minutos, 89 ações no projeto, R$ 6,75 de IA.</p></div>
-      <div><h3>Prédio de 9 andares</h3><p>Elétrica em 8 min 20 s (R$ 6,70), água em 1 min 20 s (R$ 1,85), água e esgoto em 2 min 29 s (R$ 2,44).</p></div>
-      <div><h3>2 km de rede rural 13,8 kV</h3><p>44 postes lançados em 1 min 18 s, com cerca de R$ 1,40 de IA, e os pontos enviados ao app de campo.</p></div>
+      <div><h3>Menos retrabalho</h3><p>Mudou uma tomada, um quadro ou uma coluna de água? O dimensionamento, as folhas e a lista de material são refeitos a partir do desenho.</p></div>
+      <div><h3>Conflito achado antes da obra</h3><p>Todas as instalações ficam no mesmo modelo. O sistema aponta onde um tubo cruza um eletroduto, e cada conflito vira uma pendência para a equipe resolver.</p></div>
+      <div><h3>Cliente que entende o projeto</h3><p>Ele abre um link, passeia pela obra em 3D e simula a instalação, sem instalar nada e sem precisar ler planta.</p></div>
     </div>
-    <p class="note">Projeto gerado com IA precisa ser conferido, ajustado e assinado por engenheiro habilitado (ART). Tempos e custos medidos nos vídeos de demonstração.</p>
   </div></div>
+
+  <div class="band pale"><div class="wrap">
+    <h2>Para quem é</h2>
+    <div class="segs">
+      <div><h3>Engenheiros e projetistas</h3><p>Um programa para as instalações do projeto, com verificação pela norma e documentos prontos para conferir e assinar.</p></div>
+      <div><h3>Escritórios de projeto</h3><p>Pessoas diferentes em cada disciplina, no mesmo prédio, com versões e planos para times de 5 e de 10.</p></div>
+      <div><h3>Construtoras e incorporadoras</h3><p>Interferências, quantitativos e cronograma ligados ao modelo, e 3D realista para apresentar ao comprador.</p></div>
+      <div><h3>Instaladoras e eletricistas</h3><p>Lista de material, orçamento e o caminho de cada eletroduto antes de abrir a parede.</p></div>
+      <div><h3>Comércio, escritórios e condomínios</h3><p>Quadros por unidade, demanda, iluminação, rede de dados, câmeras, Wi-Fi e laudo de inspeção do para-raios.</p></div>
+      <div><h3>Indústria e galpões</h3><p>Análise de risco de descargas, proteção contra surtos, estudo de iluminação e entrada de energia.</p></div>
+      <div><h3>Integradores de energia solar</h3><p>Módulos no telhado, arranjo das strings, documentos e estudo financeiro junto do projeto elétrico.</p></div>
+      <div><h3>Empreiteiras e projetistas de rede</h3><p>Baixa e média tensão e linhas de 69 e 138 kV, com as normas da Equatorial e da CEMIG.</p></div>
+      <div><h3>Topógrafos e loteadoras</h3><p>Curvas de nível, perfis, corte e aterro, parcelamento e georreferenciamento para o INCRA.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>O que dá para projetar</h2>
+    <div class="rows">
+      <article>
+        <img src="img/proj-planta.jpg" alt="Planta de uma casa com pontos de luz, tomadas e eletrodutos lançados" loading="lazy">
+        <div><h3>Elétrica predial</h3>
+        <p>De uma casa a um prédio com vários apartamentos, pela NBR 5410. Pontos por ambiente, eletrodutos, circuitos, quadros, queda de tensão e demanda, com o padrão de entrada de 18 distribuidoras. Inclui estudo de iluminação, energia solar e automação.</p></div>
+      </article>
+      <article>
+        <img src="img/proj-spda.jpg" alt="Esfera rolante em 3D sobre um prédio, com a zona protegida em azul" loading="lazy">
+        <div><h3>Para-raios (SPDA)</h3>
+        <p>Análise de risco pela NBR 5419:2026, com a densidade de descargas de 5.572 municípios já no sistema. Malha, captores, descidas e aterramento no desenho, esfera rolante em 3D, proteção contra surtos e laudo de inspeção.</p></div>
+      </article>
+      <article>
+        <img src="img/proj-bim.jpg" alt="Instalações de um prédio de vários andares separadas das paredes" loading="lazy">
+        <div><h3>Água, esgoto e águas pluviais</h3>
+        <p>Água fria e quente (NBR 5626), esgoto (NBR 8160) e chuva (NBR 10844). Pressão em cada ponto, diâmetros, declividades, ventilação, calhas e condutores, com isométrico e esquema vertical.</p></div>
+      </article>
+      <article>
+        <img src="img/proj-rede.jpg" alt="Postes de uma rede de média tensão lançados ao lado de uma ferrovia, sobre imagem de satélite" loading="lazy">
+        <div><h3>Redes de distribuição</h3>
+        <p>Traçado sobre a imagem de satélite, estruturas, queda de tensão, esforços nos postes, flechas, perfil do terreno e faixa de servidão. Os pontos seguem para o aplicativo de campo, para locar a obra.</p></div>
+      </article>
+    </div>
+    <div class="feat">
+      <div><h3>Cabeamento estruturado</h3><p>Pontos de rede e TV, distribuidores, fibra, câmeras, cobertura de Wi-Fi e energia pelo cabo de rede (NBR 16264 e NBR 16415).</p></div>
+      <div><h3>Topografia</h3><p>Curvas de nível, perfis e seções, volumes, parcelamento e georreferenciamento INCRA/SIGEF, a partir dos pontos de campo.</p></div>
+      <div><h3>CAD no navegador</h3><p>Abre e edita DWG, DXF e PDF, com layers, blocos, cotas e folhas em escala. Não precisa instalar nada.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band pale"><div class="wrap two">
+    <div>
+      <h2>O que você entrega ao seu cliente</h2>
+      <ul class="lista">
+        <li><b>Folhas em PDF</b> com carimbo, legenda e escala, e o desenho em <b>DXF ou DWG</b></li>
+        <li><b>Memorial descritivo</b> e memória de cálculo</li>
+        <li><b>Lista de material</b> e orçamento</li>
+        <li><b>Modelo BIM</b>: um IFC por disciplina, pendências em BCF e planilha COBie</li>
+        <li><b>Cronograma e custo</b> ligados ao modelo (4D e 5D)</li>
+        <li><b>Link do projeto em 3D</b> e simulador da instalação</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li><b>Traga a planta.</b> DWG, DXF, PDF ou IFC da arquitetura.</li>
+        <li><b>Projete do seu jeito.</b> Ponto a ponto, com os comandos automáticos ou pedindo para a Laís, a nossa IA.</li>
+        <li><b>Confira.</b> O sistema verifica o projeto e mostra o item da norma em cada aviso.</li>
+        <li><b>Entregue.</b> Folhas, memorial, material, BIM e o link para o cliente.</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>A IA adianta, o engenheiro decide</h2>
+    <p>A Laís lê a planta, pergunta o que falta e lança o projeto no desenho, onde tudo pode ser mudado. Estes são os tempos medidos nas nossas demonstrações:</p>
+    <div class="big quatro">
+      <div class="hi"><b>6 min</b><small>elétrica de uma casa de 166 m², com R$ 6,75 de IA</small></div>
+      <div><b>8 min 20 s</b><small>elétrica de um prédio de 9 andares, com R$ 6,70 de IA</small></div>
+      <div><b>2 min 29 s</b><small>água e esgoto do mesmo prédio, com R$ 2,44 de IA</small></div>
+      <div><b>1 min 18 s</b><small>44 postes em 2 km de rede rural, com cerca de R$ 1,40 de IA</small></div>
+    </div>
+    <p class="note">O projeto gerado com IA precisa ser conferido, ajustado e assinado por profissional habilitado (ART). A comparação com as horas de um projetista está na página <a href="#economia">Economia</a>.</p>
+  </div></div>
+
   <div class="band pale"><div class="wrap two">
     <div>
       <h2>Para concessionárias de energia</h2>
-      <p>A rede oficial num acervo vivo, com as normas técnicas da concessionária carregadas no sistema. O projetista envia o projeto pelo portal, a análise tem apoio da IA na conferência com o padrão da concessionária e o acervo acompanha cada obra, da liberação de área ao as-built.</p>
+      <p>A rede fica num acervo vivo, com as normas técnicas da concessionária dentro do sistema. O projetista envia o projeto pelo portal, o analista recebe a conferência já adiantada pela IA e o acervo acompanha a obra até o as-built.</p>
       <p class="note">A IA não aprova nada: a decisão continua com o analista. Liberação de área e aprovação dentro do sistema estão em implantação.</p>
-      <img src="img/topog_conc.jpg" alt="Tela do fluxo de aprovação de projetos da concessionária" style="border-radius:12px;border:1px solid var(--line)">
+      <div class="cta"><a class="btn" href="mailto:elton.silva@autodomo.com.br?subject=Autodomo%20Projetos%20para%20concession%C3%A1ria">Conversar sobre a sua rede</a></div>
     </div>
+    <img src="img/topog_conc.jpg" alt="Tela de análise de um projeto de rede, com o mapa e o parecer ao lado" loading="lazy" style="border-radius:12px;border:1px solid var(--line)">
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Pague só pelo que você projeta</h2>
+    <p>Todo plano começa pela Base. Depois, some os módulos que usar. Valores por mês.</p>
+    <div class="scroll"><table class="planos">
+      <thead><tr><th>Módulo</th><th>Individual</th><th>Time de 5</th><th>Time de 10</th></tr></thead>
+      <tbody>
+        <tr><td>Base (CAD, projetos e nuvem)</td><td><b>R$ 69</b></td><td><b>R$ 279</b></td><td><b>R$ 499</b></td></tr>
+        <tr><td>Elétrica predial</td><td><b>R$ 79</b></td><td><b>R$ 319</b></td><td><b>R$ 549</b></td></tr>
+        <tr><td>Hidrossanitário</td><td><b>R$ 79</b></td><td><b>R$ 319</b></td><td><b>R$ 549</b></td></tr>
+        <tr><td>SPDA</td><td><b>R$ 59</b></td><td><b>R$ 239</b></td><td><b>R$ 419</b></td></tr>
+        <tr><td>Cabeamento estruturado</td><td><b>R$ 49</b></td><td><b>R$ 199</b></td><td><b>R$ 349</b></td></tr>
+        <tr><td>Redes de distribuição</td><td><b>R$ 99</b></td><td><b>R$ 399</b></td><td><b>R$ 699</b></td></tr>
+        <tr><td>Topografia</td><td><b>R$ 49</b></td><td><b>R$ 199</b></td><td><b>R$ 349</b></td></tr>
+      </tbody></table></div>
+    <div class="feat">
+      <div><h3>Exemplo</h3><p>Um projetista que faz elétrica e hidrossanitário paga R$ 69 + R$ 79 + R$ 79 = R$ 227 por mês.</p></div>
+      <div><h3>Plano anual</h3><p>São 12 meses pelo preço de 10.</p></div>
+      <div><h3>Só um projeto?</h3><p>Elétrica predial avulsa, sem assinatura: R$ 149 até 60 pontos ou R$ 249 até 150 pontos.</p></div>
+    </div>
+    <p class="note">O teste de 14 dias não pede cartão e inclui elétrica predial e SPDA, com até 2 pavimentos e 40 pontos por projeto. O hidrossanitário ainda não está no teste grátis.</p>
+  </div></div>
+
+  <div class="band pale"><div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O sistema abre no navegador do computador e os projetos ficam na nuvem, na sua conta.</p></details>
+      <details><summary>Consigo usar os desenhos que já tenho?</summary><p>Sim. Ele abre DWG, DXF, PDF e IFC, e exporta em DXF, DWG, PDF e IFC para quem usa outros programas.</p></details>
+      <details><summary>A IA substitui o engenheiro?</summary><p>Não. Ela adianta o trabalho repetitivo. Conferir, decidir e assinar continua com o profissional habilitado. E dá para projetar sem usar a IA.</p></details>
+      <details><summary>Várias pessoas podem trabalhar no mesmo projeto?</summary><p>Sim. Os planos para times têm 5 ou 10 pessoas, e cada uma pode cuidar de uma disciplina.</p></details>
+      <details><summary>E se a minha equipe for maior?</summary><p>Montamos uma condição para o tamanho dela. Escreva para igor.aguiar@autodomo.com.br.</p></details>
+    </div>
+    <div class="cta" style="margin-top:24px"><a class="btn" href="https://autodomoprojetos.com.br">Começar o teste grátis ↗</a><a class="btn ghost" href="mailto:elton.silva@autodomo.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Autodomo%20Projetos">Pedir uma demonstração</a></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Veja em vídeo</h2>
+    <div class="vids" id="v-proj"></div>
+  </div></div>
+</section>
+
+<!-- TOPOGRAFIAAPP -->
+<section class="pg" id="pg-topografiaapp">
+  <div class="band phero"><div class="wrap">
     <div>
-      <h2>Planos modulares</h2>
-      <div class="scroll"><table class="stack">
-        <thead><tr><th>Módulo</th><th>Individual por mês</th></tr></thead>
-        <tbody>
-          <tr><td>Base (CAD e projetos)</td><td><b>R$ 69</b></td></tr>
-          <tr><td>Redes de distribuição</td><td><b>R$ 99</b></td></tr>
-          <tr><td>Elétrica predial</td><td><b>R$ 79</b></td></tr>
-          <tr><td>SPDA</td><td><b>R$ 59</b></td></tr>
-          <tr><td>Topografia</td><td><b>R$ 49</b></td></tr>
-          <tr><td>Cabeamento estruturado</td><td><b>R$ 49</b></td></tr>
-        </tbody></table></div>
-      <p class="note">Também há planos para times de 5 e de 10 pessoas. Anual com 2 meses grátis. Teste grátis de 14 dias, sem cartão, com elétrica predial e SPDA completos. O módulo hidrossanitário ainda não está no teste grátis.</p>
+      <a class="back" href="#inicio">← Início</a>
+      <span class="tag">Em operação</span> <span class="tag">Android e iPhone</span>
+      <h1>O levantamento de campo inteiro no celular</h1>
+      <p>O TopografiaApp coleta pontos com foto, código e atributos, calcula no próprio campo e exporta para o programa do escritório. Funciona com o GPS do celular, para cadastro e vistoria, ou com um receptor GNSS RTK, quando o serviço pede precisão. E sem internet.</p>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=aguiar.com.br.point_gps">Baixar no Google Play ↗</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/id1507554852">Baixar na App Store ↗</a>
+      </div>
+    </div>
+    <div class="fones"><img src="img/app-mapa.jpg" alt="Mapa do levantamento com a medição de uma área"><img src="img/app-poste.jpg" alt="Cadastro de um poste com tipo, altura e esforço"><img src="img/app-locar.jpg" alt="Seta que guia até o ponto de projeto"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Uma visita a campo, sem passar a limpo depois</h2>
+    <div class="feat">
+      <div><h3>Sem caderneta</h3><p>Posição, foto, código e observação ficam juntos no mesmo ponto, com data e precisão.</p></div>
+      <div><h3>Sem voltar ao local</h3><p>Distância, área, curvas de nível e volume aparecem na hora. Se faltou um ponto, você percebe ainda no campo.</p></div>
+      <div><h3>Sem redigitar</h3><p>As linhas já saem desenhadas, em camadas, para CAD, GIS e planilha.</p></div>
     </div>
   </div></div>
+
+  <div class="band pale"><div class="wrap">
+    <h2>Pronto para o seu tipo de serviço</h2>
+    <p>Você escolhe o tipo de levantamento e o app mostra os códigos, os campos e o resumo daquele trabalho.</p>
+    <div class="segs">
+      <div><h3>Topografia geral</h3><p>Planialtimétrico, cadastral e os levantamentos do dia a dia.</p></div>
+      <div><h3>Imóveis rurais</h3><p>Vértices, limites e confrontantes, com memorial e planilha para o SIGEF do INCRA.</p></div>
+      <div><h3>Energia elétrica</h3><p>Postes, estruturas, transformadores, consumidores e cabos, com traçado, vãos e altura do cabo ao solo.</p></div>
+      <div><h3>Iluminação pública</h3><p>Prefeituras e empreiteiras: pontos de luz, vistoria, quadros e trechos escuros.</p></div>
+      <div><h3>Internet e fibra óptica</h3><p>Postes compartilhados, caixas, CTO, emendas, cabos e torres.</p></div>
+      <div><h3>Construção civil</h3><p>Locação da obra, conferência do executado com o projeto, estacas e taludes.</p></div>
+      <div><h3>Água, esgoto e drenagem</h3><p>Poços de visita, redes, ligações, hidrantes e bocas de lobo.</p></div>
+      <div><h3>Estradas e rodovias</h3><p>Eixo, bordos, bueiros, placas, defeitos do pavimento e faixa de domínio.</p></div>
+      <div><h3>Fazendas e agronegócio</h3><p>Talhões, carreadores, terraços, pivôs e benfeitorias.</p></div>
+      <div><h3>Meio ambiente</h3><p>Nascentes, rios, APP, CAR e inventário de árvores.</p></div>
+      <div><h3>Regularização fundiária</h3><p>Quadras, lotes, testadas e edificações para projetos de REURB.</p></div>
+      <div><h3>Mineração e materiais</h3><p>Pilhas, cavas e bancadas, com cálculo de volume.</p></div>
+    </div>
+    <p class="note">O seu serviço não está na lista? Dá para trabalhar com os seus próprios códigos.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap two meio">
+    <div>
+      <h2>O que você faz no campo</h2>
+      <ul class="lista">
+        <li><b>Coletar:</b> pontos, linhas, trilhas e fotos, com média de leituras para estabilizar a posição</li>
+        <li><b>Medir:</b> distância, perímetro, área, azimute e desnível no mapa</li>
+        <li><b>Locar:</b> importe o projeto e siga a seta, o som ou a câmera até cada ponto</li>
+        <li><b>Calcular:</b> curvas de nível, corte e aterro, divisão de áreas e conversão de coordenadas</li>
+        <li><b>Voar:</b> plano de voo para drone e relatório dos pontos de controle</li>
+        <li><b>Trabalhar em time:</b> levantamentos compartilhados e formulários da sua empresa</li>
+      </ul>
+    </div>
+    <div class="fones dois"><img src="img/app-coletar.jpg" alt="Tela de salvar um ponto, com precisão, foto e código" loading="lazy"><img src="img/app-curvas.jpg" alt="Volumes de corte e aterro calculados no celular" loading="lazy"></div>
+  </div></div>
+
+  <div class="band pale"><div class="wrap two">
+    <div>
+      <h2>Sai do campo para qualquer programa</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Para</th><th>Formato</th></tr></thead>
+        <tbody>
+          <tr><td>CAD</td><td>DXF com camadas, LandXML e PNEZD</td></tr>
+          <tr><td>GIS e mapas</td><td>GeoJSON, KML e GPX</td></tr>
+          <tr><td>Planilha</td><td>Excel e CSV</td></tr>
+          <tr><td>Cliente</td><td>Relatório em PDF com fotos</td></tr>
+        </tbody></table></div>
+      <p class="note">O app está em português, inglês e espanhol.</p>
+    </div>
+    <div>
+      <h2>GPS do celular ou RTK?</h2>
+      <p><b>GPS do celular:</b> erro de alguns metros. Serve para cadastro, vistoria, inventário e estudo preliminar.</p>
+      <p><b>Receptor GNSS RTK:</b> precisão de centímetros em boas condições de sinal. É o caminho para locação, divisas e georreferenciamento.</p>
+      <p>O app mostra a precisão de cada ponto e avisa quando ela está baixa. Para usar RTK, você precisa de um receptor e de uma <a href="#rtk">correção, como a do Topog RTK</a>.</p>
+    </div>
+  </div></div>
+
   <div class="band"><div class="wrap">
-    <h2>Vídeos</h2>
-    <div class="vids" id="v-proj"></div>
+    <h2>Comece hoje, de graça</h2>
+    <p>Baixe o app e faça os primeiros 20 pontos sem pagar. Com a assinatura, os pontos e as fotos são ilimitados e ficam guardados na nuvem, prontos para abrir em outro aparelho.</p>
+    <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=aguiar.com.br.point_gps">Baixar no Google Play ↗</a>
+        <a class="btn ghost" href="https://apps.apple.com/app/id1507554852">Baixar na App Store ↗</a>
+        <a class="btn ghost" href="mailto:elton.silva@autodomo.com.br?subject=TopografiaApp%20para%20equipes">Falar sobre uso em equipe</a>
+    </div>
+    <p class="note">O responsável técnico confere os resultados antes de entregar. O valor da assinatura aparece no app, na moeda do seu país.</p>
+  </div></div>
+
+  <div class="band pale"><div class="wrap">
+    <h2>Veja em vídeo</h2>
+    <div class="vids" id="v-app"></div>
   </div></div>
 </section>
 
@@ -282,20 +507,28 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="band phero"><div class="wrap">
     <div>
       <a class="back" href="#inicio">← Início</a>
-      <span class="tag">TopografiaApp e Topog RTK em operação</span> <span class="tag dev">Receptor RTK em desenvolvimento</span>
-      <h1>Topografia e correção RTK</h1>
-      <p>O TopografiaApp faz o levantamento de campo pelo celular, com o GPS do aparelho ou com um receptor GNSS RTK: pontos, cadastro de rede elétrica, locação, COGO e superfície com curvas de nível, corte e aterro. O Topog RTK é a rede própria de correções NTRIP, que também repassa estações RBMC-IP do IBGE, na mesma conta do app.</p>
-      <div class="links">
-        <a href="https://play.google.com/store/apps/details?id=aguiar.com.br.point_gps">TopografiaApp no Google Play ↗</a>
-        <a href="https://apps.apple.com/app/id1507554852">TopografiaApp na App Store ↗</a>
-        <a href="https://topog-rtk.web.app">Portal Topog RTK ↗</a>
+      <span class="tag">Topog RTK em operação</span> <span class="tag dev">Receptor em desenvolvimento</span>
+      <h1>Correção RTK sem contrato longo</h1>
+      <p>O Topog RTK envia a correção pela internet para o seu receptor GNSS. Você paga por dia, semana, mês ou ano, conforme o serviço. A rede tem bases próprias e parceiras e também repassa as estações RBMC-IP do IBGE.</p>
+      <div class="cta">
+        <a class="btn" href="https://topog-rtk.web.app">Testar grátis por 14 dias ↗</a>
+        <a class="btn ghost" href="#topografiaapp">Conhecer o TopografiaApp</a>
       </div>
     </div>
-    <img src="img/rede.jpg" alt="Postes de uma rede lançados sobre a imagem de satélite e enviados ao app de campo">
+    <img src="img/proj-rede.jpg" alt="Postes de uma rede lançados sobre a imagem de satélite, prontos para locar em campo">
   </div></div>
-  <div class="band"><div class="wrap two">
+  <div class="band"><div class="wrap">
+    <h2>Para quem é</h2>
+    <div class="segs">
+      <div><h3>Quem tem um serviço por semana</h3><p>Compre só a diária ou a semana da obra, sem mensalidade parada.</p></div>
+      <div><h3>Equipes com vários receptores</h3><p>Cadastre a sua própria base e use a correção só com a sua equipe.</p></div>
+      <div><h3>Quem já tem uma base instalada</h3><p>Transmita a sua base como parceira: você usa a rede toda de graça e pode receber parte da receita.</p></div>
+    </div>
+    <p class="note">A correção funciona em receptores com cliente NTRIP. A precisão depende do receptor, do céu aberto e da distância até a base: confira se há uma base perto do seu serviço antes de assinar.</p>
+  </div></div>
+  <div class="band pale"><div class="wrap two">
     <div>
-      <h2>Topog RTK: pague só pelo que usar</h2>
+      <h2>Pague só pelo que usar</h2>
       <div class="scroll"><table class="stack">
         <thead><tr><th>Acesso</th><th>Preço</th></tr></thead>
         <tbody>
@@ -310,12 +543,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </div>
     <div>
       <h2>Receptor RTK Autodomo</h2>
+      <p><span class="tag dev">Em desenvolvimento</span></p>
       <p>Receptor próprio com ESP32 e u-blox ZED-F9P, que funciona como rover ou base, com NTRIP, Bluetooth e LoRa. Placas e gabinete já projetados; a precisão só será declarada depois dos ensaios de campo.</p>
       <video controls preload="none" poster="v/rtk.jpg" src="v/rtk.mp4" aria-label="Animação de montagem do receptor RTK" style="border-radius:12px;width:100%"></video>
     </div>
   </div></div>
-  <div class="band pale"><div class="wrap">
-    <h2>Primeiros passos e tutoriais</h2>
+  <div class="band"><div class="wrap">
+    <h2>Veja em vídeo</h2>
     <div class="vids" id="v-rtk"></div>
   </div></div>
 </section>
@@ -486,13 +720,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 {
 const F=[
  {id:'iot',t:'AutoDomo IoT',img:'img/iot.jpg',tag:'Em operação',d:'Sensores e equipamentos em painéis na nuvem ou no servidor da empresa, com alertas e a IA Laís. Saneamento, frio, indústria, energia, frota e iluminação pública.'},
- {id:'projetos',t:'Projetos com IA',img:'img/projetos.jpg',tag:'Em operação',d:'CAD e projetos elétricos, SPDA, hidrossanitário, BIM e redes no navegador. A IA projeta, o engenheiro confere e assina.'},
- {id:'rtk',t:'Topografia e RTK',img:'img/rede.jpg',tag:'Receptor em desenvolvimento',dev:1,d:'TopografiaApp para levantamento pelo celular, rede de correções Topog RTK e receptor RTK próprio em desenvolvimento.'},
+ {id:'projetos',t:'Autodomo Projetos',img:'img/proj-3d.jpg',tag:'Em operação',d:'Elétrica, para-raios, cabeamento, água e esgoto e redes num só programa, no navegador. Para projetistas, construtoras, instaladoras e concessionárias.'},
+ {id:'topografiaapp',t:'TopografiaApp',img:'img/app-curvas.jpg',pos:'50% 22%',tag:'Em operação',d:'Levantamento de campo pelo celular para topografia, energia, fibra, obras, saneamento, estradas, fazendas, meio ambiente e prefeituras.'},
+ {id:'rtk',t:'Correção RTK',img:'v/rtk.jpg',tag:'Receptor em desenvolvimento',dev:1,d:'Correção para o seu receptor GNSS por dia, semana, mês ou ano. Receptor próprio em desenvolvimento.'},
  {id:'casa',t:'Casa inteligente',img:'img/casa.jpg',tag:'Em operação',d:'App AutoDomo para o Home Assistant: a casa no celular, com Alexa e IA. Versão para hotéis, pousadas e Airbnb.'},
  {id:'tours360',t:'AutoDomo 360°',img:'slides/t360-03.jpg',tag:'Em operação',d:'Tours virtuais de subestações e plantas, com fichas técnicas e medições em tempo real no ponto exato.'},
  {id:'engenharia',t:'Engenharia e comissionamento',img:'img/placa_master.jpg',tag:'Serviços',d:'Comissionamento e retrofit de subestações, projetos de rede e hardware próprio para campo.'}
 ];
-document.getElementById('cards').innerHTML=F.map(f=>`<a class="card" href="#${f.id}"><img src="${f.img}" alt="" loading="lazy"><div><span class="tag${f.dev?' dev':''}">${f.tag}</span><h3>${f.t}</h3><p>${f.d}</p><em>Ver apresentação →</em></div></a>`).join('');
+document.getElementById('cards').innerHTML=F.map(f=>`<a class="card" href="#${f.id}"><img src="${f.img}"${f.pos?` style="object-position:${f.pos}"`:''} alt="" loading="lazy"><div><span class="tag${f.dev?' dev':''}">${f.tag}</span><h3>${f.t}</h3><p>${f.d}</p><em>Ver apresentação →</em></div></a>`).join('');
 
 const V=[
  // IoT por segmento
@@ -537,10 +772,10 @@ const V=[
  ['proj','C42vI6LA5ks','Hidrossanitário no mesmo modelo BIM','Água, esgoto e águas pluviais.'],
  ['proj','gtHXAO-fdD8','Novidades do BIM','Um modelo IFC por disciplina e interferências.'],
  ['proj','tkahQn8N_zY','Energia solar: dimensionamento','Módulos no telhado e retorno do investimento.'],
- // RTK e topografia
- ['rtk','nWtecN0vqb4','Conheça o TopografiaApp','Levantamento de campo pelo celular.'],
- ['rtk','TxegIr9wO-8','Coletar pontos com o GPS do celular','Tutorial 2.'],
- ['rtk','2sWiigem7Zg','Superfície do terreno','Curvas de nível, corte e aterro.'],
+ // TopografiaApp e RTK
+ ['app','nWtecN0vqb4','Conheça o TopografiaApp','A primeira volta pelo aplicativo.'],
+ ['app','TxegIr9wO-8','Coletar pontos com o GPS do celular','Do primeiro ponto à média de leituras.'],
+ ['app','2sWiigem7Zg','Superfície do terreno','Curvas de nível, corte e aterro.'],
  ['rtk','oNikioFWrdw','Criar a conta no Topog RTK','Primeiros passos 1.'],
  ['rtk','1Ofkk7SkCY4','Usuário e senha NTRIP','Primeiros passos 2.'],
  ['rtk','UkTdCeh6JvE','Teste grátis, assinatura e passe avulso','Primeiros passos 3.'],
@@ -559,9 +794,9 @@ const V=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=v=>`<a class="vid" href="https://youtu.be/${esc(v[1])}"><span class="th"><img src="thumbs/${esc(v[1])}.jpg" alt="" loading="lazy"></span><b>${esc(v[2])}</b><small>${esc(v[3])}</small></a>`;
 const put=(el,g)=>{document.getElementById(el).innerHTML=V.filter(v=>v[0]===g).map(card).join('')};
-put('v-iot-seg','iot-seg');put('v-iot-geral','iot-geral');put('v-proj','proj');put('v-rtk','rtk');put('v-casa','casa');
+put('v-iot-seg','iot-seg');put('v-iot-geral','iot-geral');put('v-proj','proj');put('v-app','app');put('v-rtk','rtk');put('v-casa','casa');
 
-const G=[['todos','Todos'],['iot','IoT'],['proj','Projetos com IA'],['rtk','Topografia e RTK'],['casa','Casa inteligente'],['t360','AutoDomo 360°']];
+const G=[['todos','Todos'],['iot','IoT'],['proj','Projetos'],['app','TopografiaApp'],['rtk','Correção RTK'],['casa','Casa inteligente'],['t360','AutoDomo 360°']];
 const vf=document.getElementById('vf'),all=document.getElementById('v-all');
 const showAll=g=>{all.innerHTML=V.filter(v=>g==='todos'||v[0]===g||(g==='iot'&&v[0].startsWith('iot'))).map(card).join('');for(const b of vf.children)b.setAttribute('aria-pressed',b.dataset.g===g)};
 vf.innerHTML=G.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="false">${g[1]}</button>`).join('');
@@ -582,10 +817,10 @@ document.getElementById('next').addEventListener('click',()=>go(cur+1));
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{cur=Math.round(track.scrollLeft/track.clientWidth);count.textContent=`${cur+1} / ${N}`},80)});
 
-const pages=['inicio','iot','projetos','rtk','casa','tours360','engenharia','economia','videos'];
+const pages=['inicio','iot','projetos','topografiaapp','rtk','casa','tours360','engenharia','economia','videos'];
 const route=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'inicio';
  for(const s of document.querySelectorAll('.pg'))s.classList.toggle('on',s.id==='pg-'+p);
- for(const a of document.querySelectorAll('#nav a')){if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ for(const a of document.querySelectorAll('#nav a')){if(a.getAttribute('href')==='#'+p){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-60}else a.removeAttribute('aria-current')}
  for(const v of document.querySelectorAll('video'))if(!v.closest('.on'))v.pause();
  window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();

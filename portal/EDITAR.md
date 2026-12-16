@@ -13,8 +13,9 @@ Procure pelo id (Ctrl+F) em vez de confiar no número da linha.
 |---|---|---|
 | Início | `pg-inicio` | este repositório; cartões vêm do array `F` no `<script>` final |
 | IoT | `pg-iot` | `autodomo_tago_io` |
-| Projetos com IA | `pg-projetos` | `topografia-app-new-2` (Autodomo Projetos) |
-| Topografia e RTK | `pg-rtk` | `topografia-app-new-2` (TopografiaApp), `ntrip_caster` (Topog RTK), `esp_idf_rtk` (receptor) |
+| Projetos | `pg-projetos` | `topografia-app-new-2` (Autodomo Projetos) |
+| TopografiaApp | `pg-topografiaapp` | `topografia-app-new-2` (aplicativo) |
+| Correção RTK | `pg-rtk` | `ntrip_caster` (Topog RTK), `esp_idf_rtk` (receptor) |
 | Casa inteligente | `pg-casa` | `autodomo-cloud` (preços) e `autodomo-mobile` (app) |
 | AutoDomo 360° | `pg-tours360` | `autodomo-tours-site` |
 | Engenharia | `pg-engenharia` | este repositório (`README.md`, currículos) |
@@ -32,7 +33,7 @@ Procure pelo id (Ctrl+F) em vez de confiar no número da linha.
 | `D` | botões dos painéis de demonstração do IoT | `['Rótulo', 'slug']` → `https://iot.autodomo.com.br/p/slug` |
 | `T` | títulos dos slides da AutoDomo 360° | um texto por slide, na ordem de `slides/t360-NN.jpg` |
 
-Grupos de vídeo em uso: `iot-seg`, `iot`, `proj`, `rtk`, `casa`, `t360`.
+Grupos de vídeo em uso: `iot-seg`, `iot`, `proj`, `app` (TopografiaApp), `rtk`, `casa`, `t360`.
 
 ## 2. Arquivos de mídia
 
