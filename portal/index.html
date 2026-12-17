@@ -872,5 +872,26 @@ const route=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'ini
 addEventListener('hashchange',route);route();
 }
 </script>
+<script>
+/* Contagem de visitas (sem cookie e sem IP): uma visita por aba aberta e cada clique para fora.
+   Vai para a AutoDomo IoT, que mostra os números em Administração → Visitas do site. */
+(()=>{
+ if(!/autodomo\.com\.br$/.test(location.hostname))return;
+ const API='https://mqtt.autodomo.com.br/t';
+ let sid;try{sid=sessionStorage.getItem('site-sid');if(!sid){sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);sessionStorage.setItem('site-sid',sid)}}catch(e){sid='semarmazen'+Math.random().toString(36).slice(2,10)}
+ const utm=new URLSearchParams(location.search).get('utm_source')||'';
+ let first=true;
+ const send=(event,label)=>{const b=JSON.stringify({site:'portal',event,label:(label||'').slice(0,80),path:'/'+(location.hash||'#inicio'),ref:event==='view'&&first?document.referrer:'',source:event==='view'&&first?utm:'',sid});
+  if(event==='view')first=false;
+  try{if(!navigator.sendBeacon||!navigator.sendBeacon(API,new Blob([b],{type:'text/plain'})))fetch(API,{method:'POST',body:b,keepalive:true}).catch(()=>{})}catch(e){}};
+ send('view');addEventListener('hashchange',()=>send('view'));
+ // Cliques que saem do portal: plataformas, demonstrações, e-mail e vídeos.
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#'))return;
+  const t=(a.textContent||'').replace(/\s+/g,' ').replace('↗','').trim();
+  const kind=h.startsWith('mailto:')?'e-mail':/youtu/.test(h)?'vídeo':'link';
+  send('cta',kind==='vídeo'?'Vídeo: '+t:(t||h)+(kind==='e-mail'?' (e-mail)':''))},true);
+})();
+</script>
 </body>
 </html>
