@@ -2,7 +2,6 @@
 
 Electrical Engineer/Automation
 
-Birth: (05/05/1979)<br>
 City: São Luis/MA <br>
 Phone: _+55 (98) 99168 - 3770 <br>
 Email: eltonss.eng@gmail.com<br>
@@ -52,14 +51,37 @@ Proficient in various project and management tools, including best practices in 
 ## Professional Experience
 ---
 
+### Arcadis
+#### Electrical Engineer
+##### 02/2026 - Present
+- Installation of HotBox (hot bearing) and hot wheel detectors along several sections of the railway.
+
+### PROGEN (client: Vale)
+#### Senior Electrical / Automation Engineer
+##### 10/2024 - 02/2026
+- Supervision of contractors according to Vale procedures, technical standards and contract requirements, with on-site technical guidance and verification of safety requirements.
+- Support to electrical and automation works: design interpretation, testing and commissioning follow-up, installation assessment and fault diagnosis.
+* Main Projects
+  * Lightning protection (SPDA) of the Santa Inês, Marabá, Açailândia, São Pedro and Vitória do Mearim rail yards
+  * Medium-voltage networks in Marabá and Carajás
+  * Yard lighting in Açailândia and Marabá
+
 ### Iluflex 
 #### Project Engineer and Developer
-##### 01/2023 - Present
+##### 06/2023 - 08/2024
 - Development of projects and solutions in embedded systems and Internet of Things for residential, commercial, and industrial automation
 * Technologies and Protocols Used 
   * AWS, Alexa Skill, API Gateway, EC2, FireBase Real Time
   * Microcontrollers (e.g., ESP8266, ESP32, etc.)
   
+### GREEN4T
+#### IoT Specialist
+##### 04/2022 - 06/2023
+- Embedded systems and IoT solutions for smart cities, urban mobility and data centers
+* Main Projects
+  * Monitoring of public cleaning trucks through the CAN network (SAE J1939) and LoRaWAN
+  * Hardware and firmware for high-precision environmental monitoring in data centers and vault rooms
+
 ### Aguiar Engenharia
 #### Project Engineer and Developer
 ##### 01/2018 - 12/2022
@@ -71,7 +93,7 @@ Proficient in various project and management tools, including best practices in 
   
 ### Universidade Pitágoras (Kroton Group)
 #### Electrical Engineering Professor
-##### 02/2015 - 12/2020
+##### 05/2015 - 12/2020
 - Professor of Electrical Engineering and Automation courses
 * Main Taught Disciplines
   * Robotics

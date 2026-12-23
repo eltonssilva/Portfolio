@@ -2,7 +2,6 @@
 
 Engenheiro Eletricista/Automação
 
-Nascimento: (05/05/1979)<br>
 Cidade:    São Luis/MA <br>
 Fone:    +55 (98) 99168 - 3770 <br>
 e-mail:  eltonss.eng@gmail.com<br>
@@ -51,12 +50,19 @@ Domínio de diversas ferramentas de projetos e de gestão,incluindo as boas prá
 
 ## Experência Profissional
 ---
-### PROGEN 
-#### Engenheiro Eletricista/Automação
-##### 08/2024 a Atual
-- Atuo na fiscalização e acompanhamento das contratadas, garantindo que as atividades sejam executadas conforme os procedimentos Vale, normas técnicas e obrigações contratuais. Realizo orientação técnica em campo, verificando o cumprimento dos requisitos de segurança e contribuindo para o fortalecimento das ferramentas de SSMA e da percepção de risco. Identifico e trato desvios relacionados ao ambiente de trabalho, alinhado às práticas de 5S.
+### Arcadis
+#### Engenheiro Eletricista
+##### 02/2026 a Atual
+- Atuação na instalação de equipamentos de HotBox (detecção de caixa de rolamento superaquecida) e de detectores de roda quente em vários trechos da ferrovia.
 
-- No âmbito técnico, apoio a execução e análise de serviços de automação e engenharia elétrica, incluindo interpretação de projetos, acompanhamento de testes e comissionamentos, avaliação de instalações e diagnóstico de falhas. Contribuo para a confiabilidade dos sistemas e para a eficiência das operações por meio de soluções técnicas e melhorias contínuas.
+---
+
+### PROGEN 
+#### Engenheiro Eletricista Sênior / Automação
+##### 10/2024 a 02/2026
+- Atuação na fiscalização e acompanhamento das contratadas, garantindo que as atividades sejam executadas conforme os procedimentos Vale, normas técnicas e obrigações contratuais. Orientação técnica em campo, verificando o cumprimento dos requisitos de segurança e contribuindo para o fortalecimento das ferramentas de SSMA e da percepção de risco. Identificação e tratamento de desvios relacionados ao ambiente de trabalho, alinhado às práticas de 5S.
+
+- No âmbito técnico, apoio à execução e análise de serviços de automação e engenharia elétrica, incluindo interpretação de projetos, acompanhamento de testes e comissionamentos, avaliação de instalações e diagnóstico de falhas. Contribuição para a confiabilidade dos sistemas e para a eficiência das operações por meio de soluções técnicas e melhorias contínuas.
 
 - Principais Projetos
   * SPDA do Patio de Santa Inês, Maraba, Açailandia, São Pedro e Vitoria do Mearim.
@@ -111,7 +117,7 @@ Domínio de diversas ferramentas de projetos e de gestão,incluindo as boas prá
 
 ### Universidade Pitágoras (Grupo Kroton)
 #### Professor de Engenharia Elétrica
-##### 02/2015 a 12/2020
+##### 05/2015 a 12/2020
 - Professor do Curso de Engenharia Elétrica e Automação
 * Principais Disciplinas Minitradas
   * Robótica;
